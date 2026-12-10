@@ -1,13 +1,15 @@
 import { useState } from "react";
 
 const timeline = [
-  { period: "Oct 2026 — Present", company: "Oracle", role: "Senior Principal Data Scientist · Fusion Data Intelligence", detail: "Leading product-facing data science; led the 0-to-1 architecture and production launch of AI Concierge." },
-  { period: "May 2024 — Oct 2026", company: "Oracle", role: "Principal Data Scientist · Fusion Data Intelligence", detail: "Built retrieval, semantic caching, inference, and data-assistance capabilities for the enterprise AI Concierge." },
+  { period: "Mar 2020 — Present", company: "Oracle", positions: [
+    { period: "Oct 2026 — Present", role: "Senior Principal Data Scientist · Fusion Data Intelligence", detail: "Lead product-facing data science; led the 0-to-1 architecture and production launch of AI Concierge." },
+    { period: "May 2024 — Oct 2026", role: "Principal Data Scientist · Fusion Data Intelligence", detail: "Built retrieval, semantic caching, inference, and data-assistance capabilities for the enterprise AI Concierge." },
+    { period: "Sep 2022 — 2024", role: "Principal Data Scientist · Fusion Data Intelligence", detail: "Developed Fusion HCM profile matching and natural-language access to ERP data." },
+    { period: "Mar 2020 — Aug 2022", role: "Senior Data Scientist · Fusion Data Intelligence", detail: "Built distributed machine-learning systems, including ERP payment prediction." },
+  ] },
   { period: "2024 · 3 months", company: "ServiceNow", role: "Senior Applied Scientist", detail: "Applied generative AI to automate test-step creation for Automated Test Framework." },
-  { period: "Sep 2022 — 2024", company: "Oracle", role: "Principal Data Scientist", detail: "Developed Fusion HCM profile matching and natural-language access to ERP data." },
-  { period: "Mar 2020 — Aug 2022", company: "Oracle", role: "Senior Data Scientist", detail: "Built distributed machine-learning systems, including ERP payment prediction." },
   { period: "May 2018 — Mar 2020", company: "Springer Nature", role: "Data Scientist", detail: "Applied NLP to author–email matching, editorial workflows, and manuscript discovery." },
-  { period: "Oct 2016 — Apr 2018", company: "Rage Frameworks · Genpact", role: "NLP Consultant", detail: "Built clinical-trial information extraction and semantic text-processing systems." },
+  { period: "Oct 2016 — Apr 2018", company: "Rage Frameworks, a Genpact company", role: "NLP Consultant", detail: "Built clinical-trial information extraction and semantic text-processing systems." },
 ];
 
 const projects = [
@@ -68,7 +70,7 @@ function AboutPage() {
 }
 
 function WorkPage() {
-  return <Section number="01" title="Work" className="content-section"><ol className="timeline">{timeline.map((item) => <li className="timeline-row" key={`${item.company}-${item.period}`}><time>{item.period}</time><div><strong>{item.company}</strong><span>{item.role}</span><p className="timeline-detail">{item.detail}</p></div></li>)}</ol></Section>;
+  return <Section number="01" title="Work" className="content-section"><ol className="timeline">{timeline.map((item) => <li className="timeline-row" key={`${item.company}-${item.period}`}><time>{item.period}</time><div><strong>{item.company}</strong>{item.positions ? <ol className="timeline-positions">{item.positions.map((position) => <li className="timeline-position" key={`${position.role}-${position.period}`}><div className="timeline-position-heading"><time>{position.period}</time><span>{position.role}</span></div><p className="timeline-detail">{position.detail}</p></li>)}</ol> : <><span>{item.role}</span><p className="timeline-detail">{item.detail}</p></>}</div></li>)}</ol></Section>;
 }
 
 const recommendations = [
@@ -131,7 +133,7 @@ export function App({ pathname: routePath } = {}) {
 
   return <div className="site-shell">
     <header className="site-header">
-      <a className="brand" href="/" aria-label="Dipawesh Pawar, home">DP</a>
+      <a className="brand" href="/" aria-label="Dipawesh Pawar, home">Dipawesh Pawar</a>
       <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen((open) => !open)}><span>{menuOpen ? "Close" : "Menu"}</span><span className={`menu-mark ${menuOpen ? "is-open" : ""}`} aria-hidden="true"><i /><i /></span></button>
       <nav id="site-navigation" className={`site-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
         {navLinks.map(([label, href]) => <a key={href} href={href} aria-current={pageTitle === label ? "page" : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}
@@ -139,6 +141,6 @@ export function App({ pathname: routePath } = {}) {
       </nav>
     </header>
     <main>{path !== "/" && path !== "/index.html" && <h1 className="visually-hidden">{pageTitle}</h1>}{path === "/testimonials.html" && <div className="page-intro page-width"><a className="page-intro-link" href="https://www.linkedin.com/in/dipaweshpawar/details/recommendations/" target="_blank" rel="noreferrer">View recommendations on LinkedIn <span aria-hidden="true">↗</span></a></div>}<Page /></main>
-    <footer className="site-footer page-width"><a className="brand" href="/" aria-label="Dipawesh Pawar, home">DP</a><p>Dipawesh Pawar · Senior Principal Data Scientist</p><a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a></footer>
+    <footer className="site-footer page-width"><p>Dipawesh Pawar · Senior Principal Data Scientist</p><a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a></footer>
   </div>;
 }

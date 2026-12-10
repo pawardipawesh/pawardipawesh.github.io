@@ -71,11 +71,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(23, 74, 196, 0.4
 .brand {
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 600;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.035em;
   text-decoration: none;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .site-nav { display: flex; align-items: center; gap: clamp(22px, 3.2vw, 46px); }
@@ -205,6 +206,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(23, 74, 196, 0.4
 .timeline-row strong { display: block; margin-bottom: 4px; color: var(--link); font-size: 15px; font-weight: 600; }
 .timeline-row span:not(.earlier-label) { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .timeline-detail { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.timeline-positions { list-style: none; margin: 12px 0 0; padding: 0; }
+.timeline-position { padding: 12px 0; border-top: 1px solid rgba(45, 43, 39, 0.1); }
+.timeline-position:first-child { padding-top: 0; border-top: 0; }
+.timeline-position:last-child { padding-bottom: 0; }
+.timeline-position-heading { display: grid; grid-template-columns: minmax(135px, 0.34fr) minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.timeline-position-heading time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.timeline-position-heading span { color: var(--ink) !important; font-size: 13px !important; font-weight: 600; }
+.timeline-position .timeline-detail { margin-top: 5px; }
 
 .project-outcomes { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .project-outcomes li { margin: 4px 0; }
@@ -273,13 +282,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(23, 74, 196, 0.4
 .contact-primary:hover { color: white; background: #3b3a37; }
 .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 20px 25px; border-top: 1px solid var(--line); }
 .site-footer p, .site-footer > a:last-child { margin: 0; color: var(--muted); font-size: 11px; text-decoration: none; }
-.site-footer .brand { color: var(--ink); }
 
 @media (max-width: 760px) {
   html { scroll-padding-top: 70px; }
   .page-width { width: min(100% - 40px, 560px); }
   .site-header { min-height: 66px; padding-inline: 20px; }
-  .brand { font-size: 24px; }
+  .brand { font-size: 20px; }
   .menu-toggle { display: inline-flex; align-items: center; gap: 10px; padding: 9px 0; border: 0; color: var(--ink); background: transparent; font-size: 12px; }
   .menu-mark { display: grid; gap: 5px; width: 20px; }
   .menu-mark i { display: block; width: 20px; height: 1px; background: var(--ink); transition: transform 160ms ease; }
@@ -306,6 +314,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(23, 74, 196, 0.4
   .timeline-row strong { font-size: 13px; }
   .timeline-row span:not(.earlier-label) { font-size: 12px; }
   .timeline-detail { font-size: 12px; }
+  .timeline-positions { margin-top: 10px; }
+  .timeline-position { padding-block: 10px; }
+  .timeline-position-heading { grid-template-columns: minmax(105px, 0.4fr) minmax(0, 1fr); gap: 10px; }
+  .timeline-position-heading time { font-size: 10px; }
+  .timeline-position-heading span { font-size: 12px !important; }
   .project-copy p { font-size: 13px; }
   .testimonial-grid { grid-template-columns: 1fr; gap: 12px; }
   .recommendation-card { width: 100%; }
@@ -318,7 +331,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(23, 74, 196, 0.4
   .contact-section { padding-block: 48px 54px; }
   .contact-links { gap: 18px; }
   .site-footer { align-items: start; flex-wrap: wrap; }
-  .site-footer p { flex: 1 1 calc(100% - 50px); text-align: right; line-height: 1.5; }
+  .site-footer p { flex: 1 1 100%; text-align: left; line-height: 1.5; }
   .site-footer > a:last-child { flex-basis: 100%; padding-left: 0; }
 }
 
