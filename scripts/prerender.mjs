@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pages = [
   ["/", "index.html"],
   ["/work.html", "work.html"],
+  ["/testimonials.html", "testimonials.html"],
   ["/projects.html", "projects.html"],
   ["/learning.html", "learning.html"],
   ["/technical-papers.html", "technical-papers.html"],

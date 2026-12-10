@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         index: resolve(import.meta.dirname, "index.html"),
         work: resolve(import.meta.dirname, "work.html"),
+        testimonials: resolve(import.meta.dirname, "testimonials.html"),
         projects: resolve(import.meta.dirname, "projects.html"),
         learning: resolve(import.meta.dirname, "learning.html"),
         technicalPapers: resolve(import.meta.dirname, "technical-papers.html"),
