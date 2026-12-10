@@ -36,7 +36,13 @@ try {
     await writeFile(target, prerendered);
   }
 } finally {
-  await vite.close();
+  // The middleware-only SSR server may leave Vite's close promise pending in
+  // GitHub Actions even after all prerendered files are written. Do not leave
+  // an unsettled top-level await in this short-lived build process.
+  void vite.close().catch((error) => {
+    console.error("Could not close the Vite prerender server cleanly:", error);
+    process.exitCode = 1;
+  });
 }
 
 console.log(`Prerendered ${pages.length} pages for search crawlers and fast first paint.`);
